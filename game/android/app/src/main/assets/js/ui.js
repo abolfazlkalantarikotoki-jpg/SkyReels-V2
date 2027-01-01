@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = (s) => document.querySelector(s);
 const state = window.state;
@@ -18,6 +19,12 @@ const avScene = new THREE.Scene();
 const avCam = new THREE.PerspectiveCamera(36, 1, 0.05, 30);
 avCam.position.set(0.3, 1.2, 3.9);
 avCam.lookAt(0, 0.98, 0);
+{
+  const pm = new THREE.PMREMGenerator(avRenderer);
+  avScene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  avScene.environmentIntensity = 0.7;
+  pm.dispose();
+}
 avScene.add(new THREE.HemisphereLight(0xd9c8f0, 0x1d1525, 1.6));
 const avKey = new THREE.DirectionalLight(0xffd6a5, 2.4); avKey.position.set(2.5, 4, 3); avScene.add(avKey);
 const avRim = new THREE.DirectionalLight(0xa855ff, 2.0); avRim.position.set(-2, 2, -3); avScene.add(avRim);
@@ -188,6 +195,10 @@ $('#set-sound').onchange = (e) => { state.sound = e.target.checked; window.saveS
 $('#set-autocam').checked = state.autocam;
 $('#set-autocam').onchange = (e) => { state.autocam = e.target.checked; };
 $('#set-quality').onchange = (e) => {
-  window.renderer && window.renderer.setPixelRatio(e.target.value === 'بالا' ? 1.6 : 1.0);
+  const high = e.target.value === 'بالا';
+  state.quality = high ? 'high' : 'medium';
+  window.setQuality && window.setQuality(high);
+  window.saveState && window.saveState();
   msg('کیفیت گرافیک به‌روزرسانی شد');
 };
+if (state.quality === 'medium') $('#set-quality').value = 'متوسط';

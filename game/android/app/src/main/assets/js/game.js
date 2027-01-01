@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // ===========================================================================
 // SHADOW KNIGHT — playable 3D dark-fantasy RPG (Android WebView / Web)
-// Phase 1: Procedural 3D models · Phase 2: Base-color PBR textures
+// Phase 1: Procedural 3D models · Phase 2: Base color · Phase 3: PBR textures
+// (normal + ORM + emissive maps embedded in the GLBs)
 // ===========================================================================
 const ASSETS = './models/';
 const $ = (s) => document.querySelector(s);
@@ -38,6 +40,7 @@ const state = {
   selectedItem: 0,
   sound: true,
   autocam: false,
+  quality: 'high',
 };
 
 const input = { x: 0, y: 0, keys: new Set(), attack: 0, skills: [0, 0, 0], potion: 0 };
@@ -48,8 +51,8 @@ const input = { x: 0, y: 0, keys: new Set(), attack: 0, skills: [0, 0, 0], potio
 const SAVE_KEY = 'shadow_knight_save_v1';
 function save() {
   try {
-    const { inventory, equipped, gold, gem, potions, kills, questDone, questsDone, skin, sound } = state;
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ inventory, equipped, gold, gem, potions, kills, questDone, questsDone, skin, sound }));
+    const { inventory, equipped, gold, gem, potions, kills, questDone, questsDone, skin, sound, quality } = state;
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ inventory, equipped, gold, gem, potions, kills, questDone, questsDone, skin, sound, quality }));
   } catch (e) {}
 }
 function load() {
@@ -101,6 +104,15 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x2a2733);
 scene.fog = new THREE.FogExp2(0x2d2836, 0.011);
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 220);
+
+// PBR image-based lighting (Phase 3): without an environment map the metallic
+// obsidian/steel/gold materials and the normal maps read almost flat.
+{
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.62;
+  pmrem.dispose();
+}
 
 // Sky dome gradient
 {
@@ -222,6 +234,28 @@ async function buildWorld() {
   for (let i = 0; i < 4; i++) spawnEnemy(i);
   requestAnimationFrame(loop);
 }
+
+// Phase 3 PBR quality switch: high keeps the baked normal maps, medium turns
+// them off (cheaper fragment shader on low-end phones).
+let pbrHigh = true;
+function setQuality(high) {
+  pbrHigh = !!high;
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) {
+      if (!m || !m.isMeshStandardMaterial) continue;
+      if (m.userData.nrm0 === undefined) m.userData.nrm0 = m.normalScale ? m.normalScale.clone() : null;
+      if (m.normalMap) {
+        if (high) { if (m.userData.nrm0) m.normalScale.copy(m.userData.nrm0); }
+        else m.normalScale.set(0, 0);
+      }
+      m.needsUpdate = true;
+    }
+  });
+  if (window.renderer) window.renderer.setPixelRatio(window.devicePixelRatio ? Math.min(window.devicePixelRatio, high ? 1.6 : 1.0) : 1);
+}
+window.setQuality = setQuality;
 
 function applySkin() {
   if (!hero) return;
@@ -653,4 +687,4 @@ $('#btn-bag').addEventListener('pointerdown', () => toggleMenu(true));
 $('#btn-shop').addEventListener('pointerdown', () => showToast('فروشگاه در مرحلهٔ بعدی باز می‌شود'));
 $('#btn-settings').addEventListener('pointerdown', () => toggleMenu(true));
 
-buildWorld().then(() => { updateHUD(); drawMinimap(); });
+buildWorld().then(() => { updateHUD(); drawMinimap(); setQuality(state.quality !== 'medium'); });

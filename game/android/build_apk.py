@@ -446,11 +446,20 @@ def sign_v2(apk_path, key_pem, cert_pem):
 
 
 def generate_keys(workdir):
-    key = os.path.join(workdir, "key.pem")
-    cert = os.path.join(workdir, "cert.pem")
+    """Return the persistent release signing key/cert, creating them on first run.
+
+    The key lives in game/android/keys/ (NOT in the temp build dir) so every
+    later build is signed with the same certificate and Android accepts it as
+    an in-place update. Losing this key means users can never upgrade without
+    uninstalling first.
+    """
+    key_dir = workdir
+    os.makedirs(key_dir, exist_ok=True)
+    key = os.path.join(key_dir, "shadow_knight_release.pem")
+    cert = os.path.join(key_dir, "shadow_knight_release.crt")
     if not (os.path.exists(key) and os.path.exists(cert)):
         subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-                        "-keyout", key, "-out", cert, "-days", "10000",
+                        "-keyout", key, "-out", cert, "-days", "36500",
                         "-subj", "/CN=SkyReels Shadow Knight/O=SkyReels/C=IR"],
                        check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return key, cert
@@ -465,6 +474,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--toolchain", default=os.environ.get("APK_TOOLCHAIN", "/tmp/apk-toolchain"))
     ap.add_argument("--out", default=os.path.join(ROOT, "shadow_knight.apk"))
+    ap.add_argument("--key-dir", default=os.path.join(ROOT, "keys"),
+                    help="persistent signing key directory")
     args = ap.parse_args()
 
     aapt2 = os.path.join(args.toolchain, "aapt2")
@@ -500,7 +511,7 @@ def main():
              "--manifest", os.path.join(APP, "AndroidManifest.xml"),
              "--java", gen_dir, "-R", compiled, "--auto-add-overlay",
              "--min-sdk-version", "21", "--target-sdk-version", "34",
-             "--version-code", "2", "--version-name", "1.2.0"])
+             "--version-code", "3", "--version-name", "1.3.0"])
 
         # 2. Emit MainActivity.class & convert to DEX
         cls_dir = os.path.join(work, "classes", PKG.replace(".", "/"))
@@ -546,7 +557,7 @@ def main():
         aligned2 = os.path.join(work, "aligned2.apk")
         zipalign(aligned, aligned2)
         shutil.copyfile(aligned2, args.out)
-        key, cert = generate_keys(work)
+        key, cert = generate_keys(args.key_dir)
         sign_v1(args.out, key, cert, work)
         sign_v2(args.out, key, cert)
         print(f"\nAPK ready: {args.out} ({os.path.getsize(args.out)/1024/1024:.2f} MB)")

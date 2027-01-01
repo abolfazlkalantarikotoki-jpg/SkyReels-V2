@@ -1,0 +1,156 @@
+{
+  "tile": 256,
+  "generator": "SkyReels PBR texture pipeline · Phase 3",
+  "materials": {
+    "obsidian": {
+      "basecolor": "basecolor/obsidian.png",
+      "normal": "normal/obsidian.png",
+      "orm": "orm/obsidian.png",
+      "emissive": null
+    },
+    "dark_steel": {
+      "basecolor": "basecolor/dark_steel.png",
+      "normal": "normal/dark_steel.png",
+      "orm": "orm/dark_steel.png",
+      "emissive": null
+    },
+    "steel": {
+      "basecolor": "basecolor/steel.png",
+      "normal": "normal/steel.png",
+      "orm": "orm/steel.png",
+      "emissive": null
+    },
+    "silver_trim": {
+      "basecolor": "basecolor/silver_trim.png",
+      "normal": "normal/silver_trim.png",
+      "orm": "orm/silver_trim.png",
+      "emissive": null
+    },
+    "gold": {
+      "basecolor": "basecolor/gold.png",
+      "normal": "normal/gold.png",
+      "orm": "orm/gold.png",
+      "emissive": null
+    },
+    "cape_black": {
+      "basecolor": "basecolor/cape_black.png",
+      "normal": "normal/cape_black.png",
+      "orm": "orm/cape_black.png",
+      "emissive": null
+    },
+    "cape_purple": {
+      "basecolor": "basecolor/cape_purple.png",
+      "normal": "normal/cape_purple.png",
+      "orm": "orm/cape_purple.png",
+      "emissive": null
+    },
+    "arcane": {
+      "basecolor": "basecolor/arcane.png",
+      "normal": "normal/arcane.png",
+      "orm": "orm/arcane.png",
+      "emissive": "emissive/arcane.png"
+    },
+    "eye_glow": {
+      "basecolor": "basecolor/eye_glow.png",
+      "normal": "normal/eye_glow.png",
+      "orm": "orm/eye_glow.png",
+      "emissive": "emissive/eye_glow.png"
+    },
+    "leather": {
+      "basecolor": "basecolor/leather.png",
+      "normal": "normal/leather.png",
+      "orm": "orm/leather.png",
+      "emissive": null
+    },
+    "stone": {
+      "basecolor": "basecolor/stone.png",
+      "normal": "normal/stone.png",
+      "orm": "orm/stone.png",
+      "emissive": null
+    },
+    "stone_dark": {
+      "basecolor": "basecolor/stone_dark.png",
+      "normal": "normal/stone_dark.png",
+      "orm": "orm/stone_dark.png",
+      "emissive": null
+    },
+    "plaster": {
+      "basecolor": "basecolor/plaster.png",
+      "normal": "normal/plaster.png",
+      "orm": "orm/plaster.png",
+      "emissive": null
+    },
+    "timber": {
+      "basecolor": "basecolor/timber.png",
+      "normal": "normal/timber.png",
+      "orm": "orm/timber.png",
+      "emissive": null
+    },
+    "roof_tile": {
+      "basecolor": "basecolor/roof_tile.png",
+      "normal": "normal/roof_tile.png",
+      "orm": "orm/roof_tile.png",
+      "emissive": null
+    },
+    "window_glow": {
+      "basecolor": "basecolor/window_glow.png",
+      "normal": "normal/window_glow.png",
+      "orm": "orm/window_glow.png",
+      "emissive": "emissive/window_glow.png"
+    },
+    "water": {
+      "basecolor": "basecolor/water.png",
+      "normal": "normal/water.png",
+      "orm": "orm/water.png",
+      "emissive": null
+    },
+    "bark": {
+      "basecolor": "basecolor/bark.png",
+      "normal": "normal/bark.png",
+      "orm": "orm/bark.png",
+      "emissive": null
+    },
+    "maple_red": {
+      "basecolor": "basecolor/maple_red.png",
+      "normal": "normal/maple_red.png",
+      "orm": "orm/maple_red.png",
+      "emissive": null
+    },
+    "maple_dark": {
+      "basecolor": "basecolor/maple_dark.png",
+      "normal": "normal/maple_dark.png",
+      "orm": "orm/maple_dark.png",
+      "emissive": null
+    },
+    "iron": {
+      "basecolor": "basecolor/iron.png",
+      "normal": "normal/iron.png",
+      "orm": "orm/iron.png",
+      "emissive": null
+    },
+    "snow": {
+      "basecolor": "basecolor/snow.png",
+      "normal": "normal/snow.png",
+      "orm": "orm/snow.png",
+      "emissive": null
+    },
+    "potion_red": {
+      "basecolor": "basecolor/potion_red.png",
+      "normal": "normal/potion_red.png",
+      "orm": "orm/potion_red.png",
+      "emissive": "emissive/potion_red.png"
+    },
+    "glass": {
+      "basecolor": "basecolor/glass.png",
+      "normal": "normal/glass.png",
+      "orm": "orm/glass.png",
+      "emissive": null
+    },
+    "banner_gold": {
+      "basecolor": "basecolor/banner_gold.png",
+      "normal": "normal/banner_gold.png",
+      "orm": "orm/banner_gold.png",
+      "emissive": null
+    }
+  }
+}

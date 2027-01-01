@@ -1,43 +1,79 @@
-# SkyReels RPG material library
+# SkyReels RPG material library — Phase 3 PBR maps
 newmtl dark_steel
 Kd 0.1550 0.1600 0.1950
 Ke 0.0000 0.0000 0.0000
 Ns 132.0
 d 1.000
+Pr 0.340
+Pm 0.880
+map_Kd ../textures/basecolor/dark_steel.png
+map_Bump -bm 1.0 ../textures/normal/dark_steel.png
+map_Pr ../textures/orm/dark_steel.png
 
 newmtl roof_tile
 Kd 0.2600 0.1200 0.0900
 Ke 0.0000 0.0000 0.0000
 Ns 32.0
 d 1.000
+Pr 0.840
+Pm 0.000
+map_Kd ../textures/basecolor/roof_tile.png
+map_Bump -bm 1.0 ../textures/normal/roof_tile.png
+map_Pr ../textures/orm/roof_tile.png
 
 newmtl snow
 Kd 0.7800 0.8200 0.8800
 Ke 0.0000 0.0000 0.0000
 Ns 44.0
 d 1.000
+Pr 0.780
+Pm 0.000
+map_Kd ../textures/basecolor/snow.png
+map_Bump -bm 1.0 ../textures/normal/snow.png
+map_Pr ../textures/orm/snow.png
 
 newmtl stone
 Kd 0.3000 0.3000 0.3200
 Ke 0.0000 0.0000 0.0000
 Ns 20.0
 d 1.000
+Pr 0.900
+Pm 0.020
+map_Kd ../textures/basecolor/stone.png
+map_Bump -bm 1.0 ../textures/normal/stone.png
+map_Pr ../textures/orm/stone.png
 
 newmtl stone_dark
 Kd 0.1800 0.1800 0.2000
 Ke 0.0000 0.0000 0.0000
 Ns 16.0
 d 1.000
+Pr 0.920
+Pm 0.020
+map_Kd ../textures/basecolor/stone_dark.png
+map_Bump -bm 1.0 ../textures/normal/stone_dark.png
+map_Pr ../textures/orm/stone_dark.png
 
 newmtl timber
 Kd 0.1100 0.0750 0.0500
 Ke 0.0000 0.0000 0.0000
 Ns 36.0
 d 1.000
+Pr 0.820
+Pm 0.000
+map_Kd ../textures/basecolor/timber.png
+map_Bump -bm 1.0 ../textures/normal/timber.png
+map_Pr ../textures/orm/timber.png
 
 newmtl window_glow
 Kd 1.0000 0.7000 0.3000
 Ke 1.0000 0.5500 0.1600
 Ns 140.0
 d 1.000
+Pr 0.300
+Pm 0.000
+map_Kd ../textures/basecolor/window_glow.png
+map_Bump -bm 1.0 ../textures/normal/window_glow.png
+map_Pr ../textures/orm/window_glow.png
+map_Ke ../textures/emissive/window_glow.png
 

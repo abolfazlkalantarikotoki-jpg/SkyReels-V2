@@ -129,7 +129,7 @@ def _cloth(x, y, base, seed):
 
 def _foliage(x, y, base, seed):
     n = _smooth_noise(x, y, 10, seed) * 0.5 + _smooth_noise(x, y, 32, seed + 5) * 0.4
-    speck = 1.35 if _hash2(int(x * SIZE), int(y * SIZE), seed) > 0.88 else 0.85
+    speck = 1.35 if _hash2(int(x * 256), int(y * 256), seed) > 0.88 else 0.85
     return _shade(base, (0.62 + n * 0.75) * speck)
 
 
@@ -201,14 +201,15 @@ def pixel_for(name, x, y):
 
 
 def write_png(rgb_rows, path):
-    """Write an RGB PNG (8-bit) using zlib."""
+    """Write an RGB PNG (8-bit) using zlib; size inferred from the rows."""
+    size = len(rgb_rows)
     raw = b"".join(b"\x00" + bytes(row) for row in rgb_rows)
 
     def chunk(tag, data):
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
 
     png = (b"\x89PNG\r\n\x1a\n"
-           + chunk(b"IHDR", struct.pack(">IIBBBBB", SIZE, SIZE, 8, 2, 0, 0, 0))
+           + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
            + chunk(b"IDAT", zlib.compress(raw, 9))
            + chunk(b"IEND", b""))
     with open(path, "wb") as f:
@@ -216,17 +217,17 @@ def write_png(rgb_rows, path):
     return png
 
 
-def generate_textures(out_dir):
-    """Generate one 256x256 base-color PNG per material; returns {material: bytes}."""
+def generate_textures(out_dir, size=SIZE):
+    """Generate one RGB base-color PNG per material; returns {material: bytes}."""
     os.makedirs(out_dir, exist_ok=True)
     out = {}
     for name in MATERIALS:
         rows = []
-        for j in range(SIZE):
-            y = j / SIZE
+        for j in range(size):
+            y = j / size
             row = bytearray()
-            for i in range(SIZE):
-                x = i / SIZE
+            for i in range(size):
+                x = i / size
                 r, g, b = pixel_for(name, x, y)
                 row.extend((int(_clamp(r) ** 0.85 * 255),
                             int(_clamp(g) ** 0.85 * 255),

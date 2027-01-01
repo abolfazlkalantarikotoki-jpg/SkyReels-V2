@@ -16,6 +16,8 @@ const state = {
   selectedPart: null,
   meshes: [],
   explodeAmount: 0,
+  textureMode: 'full',
+  materialBackup: new Map(),
 };
 
 const CATEGORY_LABELS = {
@@ -198,6 +200,38 @@ function showInspector(m) {
   $('#dl-obj').download = m.id + '.obj';
   $('#parts-count').textContent = m.parts + ' قطعه';
 
+  // Phase 3: PBR texture gallery for the materials used by this model
+  const texSet = new Set(m.parts_meta.map((p) => p.material));
+  const gallery = $('#texture-gallery');
+  gallery.innerHTML = '';
+  const MAP_KINDS = [
+    ['basecolor', 'رنگ پایه'],
+    ['normal', 'نرمال'],
+    ['orm', 'ORM'],
+    ['emissive', 'تابش'],
+  ];
+  let tileCount = 0;
+  for (const mat of texSet) {
+    for (const [kind, label] of MAP_KINDS) {
+      tileCount++;
+      const cell = document.createElement('button');
+      cell.className = 'tex-thumb';
+      cell.title = mat + ' · ' + label;
+      cell.innerHTML = `<span class="map-badge">${label}</span>
+        <img src="../textures/${kind}/${mat}.png" alt="${mat} ${label}" loading="lazy" />
+        <span>${mat}</span>`;
+      cell.onclick = () => {
+        $('#modal-img').src = `../textures/${kind}/${mat}.png`;
+        $('#modal-img').style.imageRendering = 'pixelated';
+        $('#modal-caption').textContent = `${label} — متریال ${mat}`;
+        $('#concept-modal').hidden = false;
+      };
+      cell.querySelector('img').onerror = () => cell.remove();
+      gallery.appendChild(cell);
+    }
+  }
+  $('#tex-count').textContent = tileCount + ' بافت';
+
   const pl = $('#parts-list');
   pl.innerHTML = '';
   for (const p of m.parts_meta) {
@@ -278,6 +312,32 @@ function loadModel(id) {
       o.userData.explodeDir = dir;
       state.meshes.push(o);
     });
+
+    // Phase 3: snapshot all PBR materials so the texture-mode buttons can
+    // swap basecolor/normal/ORM/emissive maps in and out non-destructively.
+    state.materialBackup.clear();
+    for (const mesh of state.meshes) {
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const mat of mats) {
+        if (!mat) continue;
+        state.materialBackup.set(mat.uuid, {
+          mat,
+          map: mat.map || null,
+          normalMap: mat.normalMap || null,
+          roughnessMap: mat.roughnessMap || null,
+          metalnessMap: mat.metalnessMap || null,
+          aoMap: mat.aoMap || null,
+          emissiveMap: mat.emissiveMap || null,
+          emissive: mat.emissive ? mat.emissive.clone() : null,
+          emissiveIntensity: mat.emissiveIntensity ?? 1,
+          color: mat.color ? mat.color.clone() : null,
+          normalScale: mat.normalScale ? mat.normalScale.clone() : null,
+          roughness: mat.roughness,
+          metalness: mat.metalness,
+        });
+      }
+    }
+    applyTextureMode();
 
     resetCamera(targetSize);
     $('#loading').classList.add('hidden');
@@ -374,10 +434,76 @@ document.querySelectorAll('.thumb').forEach((t) => {
   };
 });
 document.querySelectorAll('[data-close]').forEach((el) => {
-  el.onclick = () => { $('#concept-modal').hidden = true; };
+  el.onclick = () => {
+    $('#concept-modal').hidden = true;
+    $('#modal-img').style.imageRendering = '';
+  };
 });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') $('#concept-modal').hidden = true;
+});
+
+// ---------------------------------------------------------------------------
+// Phase 3 — PBR texture inspection modes
+// ---------------------------------------------------------------------------
+function applyTextureMode() {
+  const mode = state.textureMode;
+  for (const entry of state.materialBackup.values()) {
+    const { mat } = entry;
+    // Restore PBR defaults first
+    mat.map = entry.map;
+    mat.normalMap = entry.normalMap;
+    mat.normalScale = entry.normalScale ? entry.normalScale.clone() : null;
+    mat.roughnessMap = entry.roughnessMap;
+    mat.metalnessMap = entry.metalnessMap;
+    mat.aoMap = entry.aoMap;
+    mat.emissiveMap = entry.emissiveMap;
+    if (entry.emissive) mat.emissive.copy(entry.emissive);
+    mat.emissiveIntensity = entry.emissiveIntensity;
+    if (entry.color) mat.color.copy(entry.color);
+    mat.roughness = entry.roughness;
+    mat.metalness = entry.metalness;
+    mat.wireframe = state.wireframe;
+
+    if (mode === 'full') {
+      // untouched PBR
+    } else if (mode === 'wire') {
+      mat.map = null; mat.normalMap = null; mat.roughnessMap = null;
+      mat.metalnessMap = null; mat.aoMap = null; mat.emissiveMap = null;
+      if (entry.color) mat.color.copy(entry.color);
+    } else if (mode === 'basecolor') {
+      mat.normalMap = null; mat.emissiveMap = null; mat.normalScale = null;
+    } else if (mode === 'normal') {
+      mat.map = null; mat.roughnessMap = null; mat.metalnessMap = null;
+      mat.aoMap = null; mat.emissiveMap = null;
+      mat.roughness = 0.55; mat.metalness = 0.0;
+      if (entry.color) mat.color.setHex(0x8080ff);
+      if (mat.normalScale) mat.normalScale.set(1, 1);
+    } else if (mode === 'orm') {
+      mat.map = null; mat.normalMap = null; mat.emissiveMap = null; mat.normalScale = null;
+      mat.roughnessMap = entry.roughnessMap;
+      mat.metalnessMap = entry.metalnessMap;
+      mat.aoMap = entry.aoMap;
+      mat.roughness = 1.0; mat.metalness = 1.0;
+      if (entry.color) mat.color.setHex(0xffffff);
+    } else if (mode === 'emissive') {
+      mat.map = null; mat.normalMap = null; mat.roughnessMap = null;
+      mat.metalnessMap = null; mat.aoMap = null; mat.normalScale = null;
+      mat.roughness = 1.0; mat.metalness = 0.0;
+      if (entry.color) mat.color.setHex(0x101014);
+      if (mat.emissiveMap) { mat.emissive.setHex(0xffffff); mat.emissiveIntensity = 1.6; }
+    }
+    mat.needsUpdate = true;
+  }
+}
+
+document.querySelectorAll('#texture-modes .tool').forEach((btn) => {
+  btn.onclick = () => {
+    state.textureMode = btn.dataset.tex;
+    document.querySelectorAll('#texture-modes .tool').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyTextureMode();
+  };
 });
 
 // ---------------------------------------------------------------------------

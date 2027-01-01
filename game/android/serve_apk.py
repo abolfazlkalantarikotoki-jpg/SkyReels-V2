@@ -64,7 +64,8 @@ PAGE = """<!DOCTYPE html>
   <main class="card">
     <div class="crest">⚔</div>
     <h1>شوالیهٔ سایه</h1>
-    <p class="sub">نسخهٔ ۱٫۲٫۰ — بازی نقش‌آفرینی سه‌بعدی اندروید</p>
+    <p class="sub">نسخهٔ ۱٫۳٫۰ — بازی نقش‌آفرینی سه‌بعدی اندروید</p>
+    <p class="sub" style="margin-top:-14px">به‌روزرسانی: بافت‌های کامل PBR (نرمال، ORM، تابش)</p>
 
     <a class="btn" id="dl" href="/shadow_knight.apk" download="shadow_knight.apk">
       ⬇ دانلود فایل APK
@@ -79,6 +80,11 @@ PAGE = """<!DOCTYPE html>
         <li>اگر Play Protect هشدار داد، گزینهٔ <b>Install anyway</b> را بزنید.</li>
         <li>بعد از نصب، آیکون <b>شوالیهٔ سایه</b> را باز کنید و وارد میدان شوید.</li>
       </ol>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #362a4b">
+        <b>اگر نسخهٔ ۱٫۲٫۰ را نصب دارید:</b> چون این نسخه با کلید امضای موقت نسخهٔ قبل
+        امضا نشده، برای نصب ۱٫۳٫۰ ابتدا نسخهٔ قدیمی را <b>حذف</b> کنید. از این نسخه به بعد
+        کلید امضا ثابت می‌مانَد و به‌روزرسانی‌های بعدی بدون حذف نصب می‌شوند.
+      </div>
     </div>
     <p class="warn">در صورت دیدن پیام «اپلیکیشن نصب نشد»، نسخهٔ قبلی را حذف و دوباره نصب کنید.</p>
   </main>

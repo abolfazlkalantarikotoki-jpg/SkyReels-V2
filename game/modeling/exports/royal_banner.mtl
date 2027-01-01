@@ -1,25 +1,45 @@
-# SkyReels RPG material library
+# SkyReels RPG material library — Phase 3 PBR maps
 newmtl banner_gold
 Kd 0.6200 0.4400 0.1400
 Ke 0.0000 0.0000 0.0000
 Ns 60.0
 d 1.000
+Pr 0.700
+Pm 0.250
+map_Kd ../textures/basecolor/banner_gold.png
+map_Bump -bm 1.0 ../textures/normal/banner_gold.png
+map_Pr ../textures/orm/banner_gold.png
 
 newmtl cape_black
 Kd 0.0380 0.0340 0.0500
 Ke 0.0000 0.0000 0.0000
 Ns 24.0
 d 1.000
+Pr 0.880
+Pm 0.050
+map_Kd ../textures/basecolor/cape_black.png
+map_Bump -bm 1.0 ../textures/normal/cape_black.png
+map_Pr ../textures/orm/cape_black.png
 
 newmtl gold
 Kd 0.8400 0.6200 0.2200
 Ke 0.0000 0.0000 0.0000
 Ns 146.0
 d 1.000
+Pr 0.270
+Pm 0.900
+map_Kd ../textures/basecolor/gold.png
+map_Bump -bm 1.0 ../textures/normal/gold.png
+map_Pr ../textures/orm/gold.png
 
 newmtl timber
 Kd 0.1100 0.0750 0.0500
 Ke 0.0000 0.0000 0.0000
 Ns 36.0
 d 1.000
+Pr 0.820
+Pm 0.000
+map_Kd ../textures/basecolor/timber.png
+map_Bump -bm 1.0 ../textures/normal/timber.png
+map_Pr ../textures/orm/timber.png
 

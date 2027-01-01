@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شوالیهٔ سایه — مدل‌سازی (قسمت اول)</title>
+  <title>شوالیهٔ سایه — مدل‌سازی و بافت (قسمت ۱ تا ۳)</title>
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">
     {
@@ -20,14 +20,14 @@
       <div class="brand">
         <div class="crest" aria-hidden="true">♜</div>
         <div>
-          <h1>شوالیهٔ سایه <span class="sep">·</span> مدل‌سازی</h1>
-          <p>قسمت اول از ساخت بازی — دارایی‌های سه‌بعدی آمادهٔ موتور</p>
+          <h1>شوالیهٔ سایه <span class="sep">·</span> مدل‌سازی و بافت</h1>
+          <p>قسمت ۱ مدل‌سازی · قسمت ۲ رنگ پایه · قسمت ۳ بافت‌های PBR</p>
         </div>
       </div>
       <div class="topbar-meta">
         <div class="badge"><span id="model-count">—</span> مدل</div>
         <div class="badge"><span id="total-tris">—</span> مثلث</div>
-        <div class="badge gold">glTF 2.0 · OBJ</div>
+        <div class="badge gold">glTF 2.0 · PBR</div>
       </div>
     </header>
 
@@ -67,6 +67,14 @@
             <button class="tool" id="btn-light" title="تغییر نورپردازی">☀ نور: استودیو</button>
             <button class="tool" id="btn-reset" title="بازنشانی دوربین">⌖ بازنشانی</button>
           </div>
+          <div class="tool-group texture-group" id="texture-modes">
+            <button class="tool active" data-tex="full" title="نمایش کامل PBR">◈ PBR کامل</button>
+            <button class="tool" data-tex="basecolor" title="فقط رنگ پایه">◐ رنگ پایه</button>
+            <button class="tool" data-tex="normal" title="نقشهٔ نرمال">△ نرمال</button>
+            <button class="tool" data-tex="orm" title="نقشهٔ ORM">◇ ORM</button>
+            <button class="tool" data-tex="emissive" title="نقشهٔ تابش">✦ تابش</button>
+            <button class="tool" data-tex="wire" title="بدون بافت (فقط رنگ متریال)">▢ بی‌بافت</button>
+          </div>
         </div>
 
         <div class="concept-strip">
@@ -97,6 +105,11 @@
             <a class="dl-btn" id="dl-obj" download>⬇ OBJ</a>
           </div>
           <div class="parts-head">
+            <h3>بافت‌های PBR این مدل</h3>
+            <span id="tex-count">—</span>
+          </div>
+          <div class="texture-gallery" id="texture-gallery"></div>
+          <div class="parts-head">
             <h3>ساختار قطعات</h3>
             <span id="parts-count">—</span>
           </div>
@@ -106,7 +119,7 @@
     </main>
 
     <footer class="footer">
-      <span>مرحلهٔ ۱: مدل‌سازی سه‌بعدی</span>
+      <span>مراحل ۱–۳: مدل‌سازی · رنگ پایه · بافت‌های PBR (نرمال / ORM / تابش)</span>
       <span>مراحل بعدی: موتور بازی · رابط فارسی · گیم‌پلی و انیمیشن</span>
     </footer>
   </div>

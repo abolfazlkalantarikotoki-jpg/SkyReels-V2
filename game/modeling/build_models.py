@@ -506,6 +506,7 @@ class Model:
     # -- glTF 2.0 binary ----------------------------------------------------
     def export_glb(self, path: str, textures: dict | None = None):
         from base_color import triangle_uvs
+        from pbr_textures import EMISSIVE_STRENGTH
         bin_data = bytearray()
         buffer_views = []
         accessors = []
@@ -584,36 +585,61 @@ class Model:
         gltf_mats = []
         gltf_images = []
         gltf_textures = []
-        tex_by_name = {}
+        tex_index = {}
+        extensions_used = set()
+
+        def add_texture(mat, kind, data):
+            tkey = (mat, kind)
+            if tkey in tex_index:
+                return tex_index[tkey]
+            img_bv = push_data(data)
+            img_idx = len(gltf_images)
+            gltf_images.append({"name": "%s_%s" % (mat, kind),
+                                "bufferView": img_bv, "mimeType": "image/png"})
+            tex_idx = len(gltf_textures)
+            gltf_textures.append({"sampler": 0, "source": img_idx})
+            tex_index[tkey] = tex_idx
+            return tex_idx
+
         for key in used_mats:
             m = MATERIALS[key]
+            tset = textures.get(key) if textures else None
             gm = {
                 "name": key,
                 "pbrMetallicRoughness": {
-                    "baseColorFactor": [1.0, 1.0, 1.0, m.alpha]
-                    if key in textures else list(m.color) + [m.alpha],
+                    "baseColorFactor": [1.0, 1.0, 1.0, m.alpha] if tset else list(m.color) + [m.alpha],
                     "metallicFactor": m.metallic,
                     "roughnessFactor": m.roughness,
                 },
                 "emissiveFactor": list(m.emissive),
                 "doubleSided": m.double_sided,
             }
-            if key in textures:
-                if key not in tex_by_name:
-                    img_bv = push_data(textures[key])
-                    img_idx = len(gltf_images)
-                    gltf_images.append({"name": key + "_basecolor",
-                                        "bufferView": img_bv, "mimeType": "image/png"})
-                    tex_idx = len(gltf_textures)
-                    gltf_textures.append({"sampler": 0, "source": img_idx})
-                    tex_by_name[key] = tex_idx
-                gm["pbrMetallicRoughness"]["baseColorTexture"] = {"index": tex_by_name[key]}
+            if tset:
+                gm["pbrMetallicRoughness"]["baseColorTexture"] = {
+                    "index": add_texture(key, "basecolor", tset["basecolor"])}
+                if tset.get("orm"):
+                    orm_idx = add_texture(key, "orm", tset["orm"])
+                    gm["pbrMetallicRoughness"]["metallicRoughnessTexture"] = {"index": orm_idx}
+                    gm["pbrMetallicRoughness"]["metallicFactor"] = 1.0
+                    gm["pbrMetallicRoughness"]["roughnessFactor"] = 1.0
+                    gm["occlusionTexture"] = {"index": orm_idx, "strength": 1.0}
+                if tset.get("normal"):
+                    gm["normalTexture"] = {"index": add_texture(key, "normal", tset["normal"]),
+                                           "scale": 1.0}
+                if tset.get("emissive"):
+                    gm["emissiveTexture"] = {"index": add_texture(key, "emissive", tset["emissive"])}
+                    gm["emissiveFactor"] = [1.0, 1.0, 1.0]
+                    strength = EMISSIVE_STRENGTH.get(key, 1.0)
+                    if strength != 1.0:
+                        gm.setdefault("extensions", {})["KHR_materials_emissive_strength"] = {
+                            "emissiveStrength": strength}
+                        extensions_used.add("KHR_materials_emissive_strength")
             gltf_mats.append(gm)
 
         root_idx = len(nodes)
         nodes.append({"name": self.id, "children": list(range(len(nodes)))})
         gltf = {
-            "asset": {"version": "2.0", "generator": "SkyReels RPG Modeling Pipeline · Phase 2 Base Color"},
+            "asset": {"version": "2.0", "generator": "SkyReels RPG Modeling Pipeline · Phase 3 PBR Textures"},
             "scene": 0,
             "scenes": [{"name": self.name_fa, "nodes": [root_idx]}],
             "nodes": nodes,
@@ -623,6 +649,8 @@ class Model:
             "bufferViews": buffer_views,
             "buffers": [{"byteLength": len(bin_data)}],
         }
+        if extensions_used:
+            gltf["extensionsUsed"] = sorted(extensions_used)
         if gltf_images:
             gltf["images"] = gltf_images
             gltf["textures"] = gltf_textures
@@ -642,19 +670,31 @@ class Model:
             f.write(bin_data)
 
     # -- Wavefront OBJ / MTL ------------------------------------------------
-    def export_obj(self, path: str):
+    def export_obj(self, path: str, texture_dir: str | None = None):
         mtl_path = os.path.splitext(path)[0] + ".mtl"
         mtl_name = os.path.basename(mtl_path)
         used = sorted({p.material for p in self.parts})
         with open(mtl_path, "w", encoding="utf-8") as f:
-            f.write("# SkyReels RPG material library\n")
+            f.write("# SkyReels RPG material library — Phase 3 PBR maps\n")
             for key in used:
                 m = MATERIALS[key]
                 f.write(f"newmtl {key}\n")
                 f.write(f"Kd {m.color[0]:.4f} {m.color[1]:.4f} {m.color[2]:.4f}\n")
                 f.write(f"Ke {m.emissive[0]:.4f} {m.emissive[1]:.4f} {m.emissive[2]:.4f}\n")
                 f.write(f"Ns {(1.0 - m.roughness) * 200:.1f}\n")
-                f.write(f"d {m.alpha:.3f}\n\n")
+                f.write(f"d {m.alpha:.3f}\n")
+                f.write(f"Pr {m.roughness:.3f}\n")
+                f.write(f"Pm {m.metallic:.3f}\n")
+                if texture_dir:
+                    # Relative paths from the .mtl location to the texture set
+                    rel = os.path.relpath(texture_dir, os.path.dirname(os.path.abspath(mtl_path)))
+                    rel = rel.replace(os.sep, "/")
+                    f.write(f"map_Kd {rel}/basecolor/{key}.png\n")
+                    f.write(f"map_Bump -bm 1.0 {rel}/normal/{key}.png\n")
+                    f.write(f"map_Pr {rel}/orm/{key}.png\n")
+                    if key in ("arcane", "eye_glow", "window_glow", "potion_red"):
+                        f.write(f"map_Ke {rel}/emissive/{key}.png\n")
+                f.write("\n")
         with open(path, "w", encoding="utf-8") as f:
             f.write("# SkyReels RPG — %s\n" % self.name_fa)
             f.write("mtllib %s\n" % mtl_name)
@@ -1167,11 +1207,20 @@ def town_diorama_model(house_a, house_b, fountain, tree, lantern, banner):
 # Build & catalog
 # ---------------------------------------------------------------------------
 
-def main():
-    from base_color import generate_textures
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    textures = generate_textures(TEXTURE_DIR)
-    print("Generated %d base-color textures in textures/" % len(textures))
+def main(tex_size=None, out_dir=None):
+    from base_color import SIZE
+    from pbr_textures import generate_all
+    export_dir = out_dir or EXPORT_DIR
+    tex_size = tex_size or SIZE
+    os.makedirs(export_dir, exist_ok=True)
+    if out_dir:
+        texture_dir = os.path.join(out_dir, "textures")
+    else:
+        texture_dir = TEXTURE_DIR
+    textures = generate_all(texture_dir, tex_size)
+    print("Generated full PBR texture sets (%dpx) for %d materials in %s "
+          "(basecolor / normal / orm / emissive)" %
+          (tex_size, len(textures), os.path.relpath(texture_dir, ROOT)))
     models = []
     models.append(hero_knight_model())
     models.append(town_house_model("a"))
@@ -1191,15 +1240,15 @@ def main():
 
     catalog = {
         "project": "SkyReels Dark Fantasy RPG",
-        "phase": "1 — Modeling",
+        "phase": "3 — PBR Textures",
         "unit": "meter (Y-up, glTF 2.0)",
         "models": [],
     }
     for m in models:
-        glb = os.path.join(EXPORT_DIR, m.id + ".glb")
-        obj = os.path.join(EXPORT_DIR, m.id + ".obj")
+        glb = os.path.join(export_dir, m.id + ".glb")
+        obj = os.path.join(export_dir, m.id + ".obj")
         m.export_glb(glb, textures)
-        m.export_obj(obj)
+        m.export_obj(obj, texture_dir=texture_dir)
         entry = {
             "id": m.id,
             "name_fa": m.name_fa,
@@ -1216,11 +1265,23 @@ def main():
         print(f"  {m.id:20s} {entry['triangles']:6d} tris  "
               f"{entry['parts']:3d} parts  {entry['glb_bytes']/1024:7.1f} KB")
 
-    with open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8") as f:
+    catalog["phase"] = "3 — PBR Textures"
+    catalog["textures"] = {
+        "tile": tex_size,
+        "maps": ["basecolor", "normal", "orm", "emissive"],
+        "materials": sorted(MATERIALS),
+    }
+    catalog_path = os.path.join(out_dir, "catalog.json") if out_dir else os.path.join(ROOT, "catalog.json")
+    with open(catalog_path, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=2)
     total_tris = sum(x["triangles"] for x in catalog["models"])
     print(f"\nGenerated {len(models)} models · {total_tris} triangles · catalog.json")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser(description="Build SkyReels RPG models + PBR textures")
+    ap.add_argument("--tex-size", type=int, default=None, help="texture tile size in px (default 256)")
+    ap.add_argument("--out", default=None, help="override output directory (e.g. mobile 128px build)")
+    args = ap.parse_args()
+    main(tex_size=args.tex_size, out_dir=args.out)

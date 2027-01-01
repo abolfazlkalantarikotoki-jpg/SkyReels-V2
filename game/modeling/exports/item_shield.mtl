@@ -1,19 +1,35 @@
-# SkyReels RPG material library
+# SkyReels RPG material library — Phase 3 PBR maps
 newmtl arcane
 Kd 0.5800 0.2400 1.0000
 Ke 0.6500 0.2200 1.0000
 Ns 164.0
 d 1.000
+Pr 0.180
+Pm 0.200
+map_Kd ../textures/basecolor/arcane.png
+map_Bump -bm 1.0 ../textures/normal/arcane.png
+map_Pr ../textures/orm/arcane.png
+map_Ke ../textures/emissive/arcane.png
 
 newmtl obsidian
 Kd 0.0550 0.0520 0.0680
 Ke 0.0000 0.0000 0.0000
 Ns 140.0
 d 1.000
+Pr 0.300
+Pm 0.850
+map_Kd ../textures/basecolor/obsidian.png
+map_Bump -bm 1.0 ../textures/normal/obsidian.png
+map_Pr ../textures/orm/obsidian.png
 
 newmtl silver_trim
 Kd 0.7200 0.7400 0.8000
 Ke 0.0000 0.0000 0.0000
 Ns 160.0
 d 1.000
+Pr 0.200
+Pm 0.950
+map_Kd ../textures/basecolor/silver_trim.png
+map_Bump -bm 1.0 ../textures/normal/silver_trim.png
+map_Pr ../textures/orm/silver_trim.png
 

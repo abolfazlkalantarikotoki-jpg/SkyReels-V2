@@ -1,13 +1,24 @@
-# SkyReels RPG material library
+# SkyReels RPG material library — Phase 3 PBR maps
 newmtl iron
 Kd 0.1000 0.1000 0.1200
 Ke 0.0000 0.0000 0.0000
 Ns 110.0
 d 1.000
+Pr 0.450
+Pm 0.780
+map_Kd ../textures/basecolor/iron.png
+map_Bump -bm 1.0 ../textures/normal/iron.png
+map_Pr ../textures/orm/iron.png
 
 newmtl window_glow
 Kd 1.0000 0.7000 0.3000
 Ke 1.0000 0.5500 0.1600
 Ns 140.0
 d 1.000
+Pr 0.300
+Pm 0.000
+map_Kd ../textures/basecolor/window_glow.png
+map_Bump -bm 1.0 ../textures/normal/window_glow.png
+map_Pr ../textures/orm/window_glow.png
+map_Ke ../textures/emissive/window_glow.png
 
