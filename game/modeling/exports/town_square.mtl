@@ -1,0 +1,156 @@
+# SkyReels RPG material library — Phase 3 PBR maps
+newmtl banner_gold
+Kd 0.6200 0.4400 0.1400
+Ke 0.0000 0.0000 0.0000
+Ns 60.0
+d 1.000
+Pr 0.700
+Pm 0.250
+map_Kd ../textures/basecolor/banner_gold.png
+map_Bump -bm 1.0 ../textures/normal/banner_gold.png
+map_Pr ../textures/orm/banner_gold.png
+
+newmtl bark
+Kd 0.1300 0.0900 0.0700
+Ke 0.0000 0.0000 0.0000
+Ns 10.0
+d 1.000
+Pr 0.950
+Pm 0.000
+map_Kd ../textures/basecolor/bark.png
+map_Bump -bm 1.0 ../textures/normal/bark.png
+map_Pr ../textures/orm/bark.png
+
+newmtl cape_black
+Kd 0.0380 0.0340 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 24.0
+d 1.000
+Pr 0.880
+Pm 0.050
+map_Kd ../textures/basecolor/cape_black.png
+map_Bump -bm 1.0 ../textures/normal/cape_black.png
+map_Pr ../textures/orm/cape_black.png
+
+newmtl gold
+Kd 0.8400 0.6200 0.2200
+Ke 0.0000 0.0000 0.0000
+Ns 146.0
+d 1.000
+Pr 0.270
+Pm 0.900
+map_Kd ../textures/basecolor/gold.png
+map_Bump -bm 1.0 ../textures/normal/gold.png
+map_Pr ../textures/orm/gold.png
+
+newmtl iron
+Kd 0.1000 0.1000 0.1200
+Ke 0.0000 0.0000 0.0000
+Ns 110.0
+d 1.000
+Pr 0.450
+Pm 0.780
+map_Kd ../textures/basecolor/iron.png
+map_Bump -bm 1.0 ../textures/normal/iron.png
+map_Pr ../textures/orm/iron.png
+
+newmtl maple_dark
+Kd 0.3400 0.0500 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 28.0
+d 1.000
+Pr 0.860
+Pm 0.000
+map_Kd ../textures/basecolor/maple_dark.png
+map_Bump -bm 1.0 ../textures/normal/maple_dark.png
+map_Pr ../textures/orm/maple_dark.png
+
+newmtl maple_red
+Kd 0.5600 0.1000 0.0700
+Ke 0.0000 0.0000 0.0000
+Ns 40.0
+d 1.000
+Pr 0.800
+Pm 0.000
+map_Kd ../textures/basecolor/maple_red.png
+map_Bump -bm 1.0 ../textures/normal/maple_red.png
+map_Pr ../textures/orm/maple_red.png
+
+newmtl plaster
+Kd 0.5200 0.4700 0.4000
+Ke 0.0000 0.0000 0.0000
+Ns 20.0
+d 1.000
+Pr 0.900
+Pm 0.000
+map_Kd ../textures/basecolor/plaster.png
+map_Bump -bm 1.0 ../textures/normal/plaster.png
+map_Pr ../textures/orm/plaster.png
+
+newmtl roof_tile
+Kd 0.2600 0.1200 0.0900
+Ke 0.0000 0.0000 0.0000
+Ns 32.0
+d 1.000
+Pr 0.840
+Pm 0.000
+map_Kd ../textures/basecolor/roof_tile.png
+map_Bump -bm 1.0 ../textures/normal/roof_tile.png
+map_Pr ../textures/orm/roof_tile.png
+
+newmtl stone
+Kd 0.3000 0.3000 0.3200
+Ke 0.0000 0.0000 0.0000
+Ns 20.0
+d 1.000
+Pr 0.900
+Pm 0.020
+map_Kd ../textures/basecolor/stone.png
+map_Bump -bm 1.0 ../textures/normal/stone.png
+map_Pr ../textures/orm/stone.png
+
+newmtl stone_dark
+Kd 0.1800 0.1800 0.2000
+Ke 0.0000 0.0000 0.0000
+Ns 16.0
+d 1.000
+Pr 0.920
+Pm 0.020
+map_Kd ../textures/basecolor/stone_dark.png
+map_Bump -bm 1.0 ../textures/normal/stone_dark.png
+map_Pr ../textures/orm/stone_dark.png
+
+newmtl timber
+Kd 0.1100 0.0750 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 36.0
+d 1.000
+Pr 0.820
+Pm 0.000
+map_Kd ../textures/basecolor/timber.png
+map_Bump -bm 1.0 ../textures/normal/timber.png
+map_Pr ../textures/orm/timber.png
+
+newmtl water
+Kd 0.1400 0.2600 0.3600
+Ke 0.0000 0.0000 0.0000
+Ns 176.0
+d 0.880
+Pr 0.120
+Pm 0.300
+map_Kd ../textures/basecolor/water.png
+map_Bump -bm 1.0 ../textures/normal/water.png
+map_Pr ../textures/orm/water.png
+
+newmtl window_glow
+Kd 1.0000 0.7000 0.3000
+Ke 1.0000 0.5500 0.1600
+Ns 140.0
+d 1.000
+Pr 0.300
+Pm 0.000
+map_Kd ../textures/basecolor/window_glow.png
+map_Bump -bm 1.0 ../textures/normal/window_glow.png
+map_Pr ../textures/orm/window_glow.png
+map_Ke ../textures/emissive/window_glow.png
+

@@ -1,0 +1,102 @@
+# SkyReels RPG material library — Phase 3 PBR maps
+newmtl arcane
+Kd 0.5800 0.2400 1.0000
+Ke 0.6500 0.2200 1.0000
+Ns 164.0
+d 1.000
+Pr 0.180
+Pm 0.200
+map_Kd ../textures/basecolor/arcane.png
+map_Bump -bm 1.0 ../textures/normal/arcane.png
+map_Pr ../textures/orm/arcane.png
+map_Ke ../textures/emissive/arcane.png
+
+newmtl cape_black
+Kd 0.0380 0.0340 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 24.0
+d 1.000
+Pr 0.880
+Pm 0.050
+map_Kd ../textures/basecolor/cape_black.png
+map_Bump -bm 1.0 ../textures/normal/cape_black.png
+map_Pr ../textures/orm/cape_black.png
+
+newmtl cape_purple
+Kd 0.1900 0.0700 0.3400
+Ke 0.0800 0.0200 0.1600
+Ns 64.0
+d 1.000
+Pr 0.680
+Pm 0.100
+map_Kd ../textures/basecolor/cape_purple.png
+map_Bump -bm 1.0 ../textures/normal/cape_purple.png
+map_Pr ../textures/orm/cape_purple.png
+
+newmtl dark_steel
+Kd 0.1550 0.1600 0.1950
+Ke 0.0000 0.0000 0.0000
+Ns 132.0
+d 1.000
+Pr 0.340
+Pm 0.880
+map_Kd ../textures/basecolor/dark_steel.png
+map_Bump -bm 1.0 ../textures/normal/dark_steel.png
+map_Pr ../textures/orm/dark_steel.png
+
+newmtl eye_glow
+Kd 0.9200 0.4600 1.0000
+Ke 1.0000 0.3600 1.0000
+Ns 170.0
+d 1.000
+Pr 0.150
+Pm 0.100
+map_Kd ../textures/basecolor/eye_glow.png
+map_Bump -bm 1.0 ../textures/normal/eye_glow.png
+map_Pr ../textures/orm/eye_glow.png
+map_Ke ../textures/emissive/eye_glow.png
+
+newmtl leather
+Kd 0.1200 0.0800 0.0600
+Ke 0.0000 0.0000 0.0000
+Ns 48.0
+d 1.000
+Pr 0.760
+Pm 0.050
+map_Kd ../textures/basecolor/leather.png
+map_Bump -bm 1.0 ../textures/normal/leather.png
+map_Pr ../textures/orm/leather.png
+
+newmtl obsidian
+Kd 0.0550 0.0520 0.0680
+Ke 0.0000 0.0000 0.0000
+Ns 140.0
+d 1.000
+Pr 0.300
+Pm 0.850
+map_Kd ../textures/basecolor/obsidian.png
+map_Bump -bm 1.0 ../textures/normal/obsidian.png
+map_Pr ../textures/orm/obsidian.png
+
+newmtl silver_trim
+Kd 0.7200 0.7400 0.8000
+Ke 0.0000 0.0000 0.0000
+Ns 160.0
+d 1.000
+Pr 0.200
+Pm 0.950
+map_Kd ../textures/basecolor/silver_trim.png
+map_Bump -bm 1.0 ../textures/normal/silver_trim.png
+map_Pr ../textures/orm/silver_trim.png
+
+newmtl steel
+Kd 0.4200 0.4500 0.5100
+Ke 0.0000 0.0000 0.0000
+Ns 150.0
+d 1.000
+Pr 0.250
+Pm 0.920
+map_Kd ../textures/basecolor/steel.png
+map_Bump -bm 1.0 ../textures/normal/steel.png
+map_Pr ../textures/orm/steel.png
+

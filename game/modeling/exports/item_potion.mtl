@@ -1,0 +1,46 @@
+# SkyReels RPG material library — Phase 3 PBR maps
+newmtl banner_gold
+Kd 0.6200 0.4400 0.1400
+Ke 0.0000 0.0000 0.0000
+Ns 60.0
+d 1.000
+Pr 0.700
+Pm 0.250
+map_Kd ../textures/basecolor/banner_gold.png
+map_Bump -bm 1.0 ../textures/normal/banner_gold.png
+map_Pr ../textures/orm/banner_gold.png
+
+newmtl glass
+Kd 0.7500 0.8500 0.9500
+Ke 0.0000 0.0000 0.0000
+Ns 180.0
+d 0.450
+Pr 0.100
+Pm 0.100
+map_Kd ../textures/basecolor/glass.png
+map_Bump -bm 1.0 ../textures/normal/glass.png
+map_Pr ../textures/orm/glass.png
+
+newmtl leather
+Kd 0.1200 0.0800 0.0600
+Ke 0.0000 0.0000 0.0000
+Ns 48.0
+d 1.000
+Pr 0.760
+Pm 0.050
+map_Kd ../textures/basecolor/leather.png
+map_Bump -bm 1.0 ../textures/normal/leather.png
+map_Pr ../textures/orm/leather.png
+
+newmtl potion_red
+Kd 0.8500 0.0800 0.1000
+Ke 0.4500 0.0200 0.0300
+Ns 170.0
+d 1.000
+Pr 0.150
+Pm 0.100
+map_Kd ../textures/basecolor/potion_red.png
+map_Bump -bm 1.0 ../textures/normal/potion_red.png
+map_Pr ../textures/orm/potion_red.png
+map_Ke ../textures/emissive/potion_red.png
+

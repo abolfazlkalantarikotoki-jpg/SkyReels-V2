@@ -1,0 +1,34 @@
+# SkyReels RPG material library — Phase 3 PBR maps
+newmtl maple_dark
+Kd 0.3400 0.0500 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 28.0
+d 1.000
+Pr 0.860
+Pm 0.000
+map_Kd ../textures/basecolor/maple_dark.png
+map_Bump -bm 1.0 ../textures/normal/maple_dark.png
+map_Pr ../textures/orm/maple_dark.png
+
+newmtl stone
+Kd 0.3000 0.3000 0.3200
+Ke 0.0000 0.0000 0.0000
+Ns 20.0
+d 1.000
+Pr 0.900
+Pm 0.020
+map_Kd ../textures/basecolor/stone.png
+map_Bump -bm 1.0 ../textures/normal/stone.png
+map_Pr ../textures/orm/stone.png
+
+newmtl stone_dark
+Kd 0.1800 0.1800 0.2000
+Ke 0.0000 0.0000 0.0000
+Ns 16.0
+d 1.000
+Pr 0.920
+Pm 0.020
+map_Kd ../textures/basecolor/stone_dark.png
+map_Bump -bm 1.0 ../textures/normal/stone_dark.png
+map_Pr ../textures/orm/stone_dark.png
+
