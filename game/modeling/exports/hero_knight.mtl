@@ -1,0 +1,55 @@
+# SkyReels RPG material library
+newmtl arcane
+Kd 0.5800 0.2400 1.0000
+Ke 0.6500 0.2200 1.0000
+Ns 164.0
+d 1.000
+
+newmtl cape_black
+Kd 0.0380 0.0340 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 24.0
+d 1.000
+
+newmtl cape_purple
+Kd 0.1900 0.0700 0.3400
+Ke 0.0800 0.0200 0.1600
+Ns 64.0
+d 1.000
+
+newmtl dark_steel
+Kd 0.1550 0.1600 0.1950
+Ke 0.0000 0.0000 0.0000
+Ns 132.0
+d 1.000
+
+newmtl eye_glow
+Kd 0.9200 0.4600 1.0000
+Ke 1.0000 0.3600 1.0000
+Ns 170.0
+d 1.000
+
+newmtl leather
+Kd 0.1200 0.0800 0.0600
+Ke 0.0000 0.0000 0.0000
+Ns 48.0
+d 1.000
+
+newmtl obsidian
+Kd 0.0550 0.0520 0.0680
+Ke 0.0000 0.0000 0.0000
+Ns 140.0
+d 1.000
+
+newmtl silver_trim
+Kd 0.7200 0.7400 0.8000
+Ke 0.0000 0.0000 0.0000
+Ns 160.0
+d 1.000
+
+newmtl steel
+Kd 0.4200 0.4500 0.5100
+Ke 0.0000 0.0000 0.0000
+Ns 150.0
+d 1.000
+

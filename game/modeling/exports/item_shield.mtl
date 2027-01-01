@@ -1,0 +1,19 @@
+# SkyReels RPG material library
+newmtl arcane
+Kd 0.5800 0.2400 1.0000
+Ke 0.6500 0.2200 1.0000
+Ns 164.0
+d 1.000
+
+newmtl obsidian
+Kd 0.0550 0.0520 0.0680
+Ke 0.0000 0.0000 0.0000
+Ns 140.0
+d 1.000
+
+newmtl silver_trim
+Kd 0.7200 0.7400 0.8000
+Ke 0.0000 0.0000 0.0000
+Ns 160.0
+d 1.000
+

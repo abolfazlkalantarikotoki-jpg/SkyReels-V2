@@ -1,0 +1,13 @@
+# SkyReels RPG material library
+newmtl iron
+Kd 0.1000 0.1000 0.1200
+Ke 0.0000 0.0000 0.0000
+Ns 110.0
+d 1.000
+
+newmtl window_glow
+Kd 1.0000 0.7000 0.3000
+Ke 1.0000 0.5500 0.1600
+Ns 140.0
+d 1.000
+

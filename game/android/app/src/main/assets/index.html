@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0a0e" />
+<title>شوالیهٔ سایه</title>
+<link rel="stylesheet" href="css/game.css" />
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div id="fx-layer"></div>
+<div id="damage-layer"></div>
+
+<!-- ===================== IN-GAME HUD ===================== -->
+<div id="hud">
+  <!-- Top right: portrait, level, HP/MP, quest -->
+  <div class="hud-top-right">
+    <div class="portrait-ring">
+      <img src="concepts/hero_knight_reference.png" alt="شوالیهٔ سایه" />
+      <div class="level-badge">Lv. <span id="hud-level">85</span></div>
+    </div>
+    <div class="vitals">
+      <div class="bar hp"><div class="fill" id="hp-fill"></div><span id="hp-text">8200 / 8200</span></div>
+      <div class="bar mp"><div class="fill" id="mp-fill"></div><span id="mp-text">3500 / 3500</span></div>
+    </div>
+    <div class="quest-box" id="quest-box">
+      <div class="quest-title"><span class="q-icon">!</span> ماموریت اصلی <span class="q-arrow">↷</span></div>
+      <div class="quest-desc" id="quest-desc">به قلعهٔ سایه‌ها بروید</div>
+      <div class="quest-prog" id="quest-prog">سایه‌زده‌ها: 0 / 5</div>
+    </div>
+  </div>
+
+  <!-- Top left: currencies & top buttons -->
+  <div class="hud-top-left">
+    <div class="currencies">
+      <div class="chip gold"><span class="coin">◉</span><span id="hud-gold">2,750,000</span><b>+</b></div>
+      <div class="chip gem"><span class="gem-icon">◆</span><span id="hud-gem">12,500</span><b>+</b></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-shop" title="فروشگاه">🛒<span>فروشگاه</span></button>
+      <button class="icon-btn" id="btn-bag" title="کیف و تجهیزات">🎒<span>کیف</span></button>
+      <button class="icon-btn" id="btn-settings" title="تنظیمات">⚙<span>تنظیمات</span></button>
+    </div>
+  </div>
+
+  <!-- Left: virtual joystick -->
+  <div class="joystick-zone" id="joystick-zone">
+    <div class="joystick" id="joystick">
+      <div class="joy-ring"></div>
+      <div class="joy-knob" id="joy-knob"></div>
+    </div>
+  </div>
+
+  <!-- Right: minimap -->
+  <div class="minimap" id="minimap">
+    <canvas id="minimap-canvas" width="128" height="128"></canvas>
+    <div class="map-n">N</div>
+    <div class="map-label" id="map-label">روستای سایه‌دم</div>
+  </div>
+
+  <!-- Right: skills & attack -->
+  <div class="skill-cluster">
+    <div class="skill-row">
+      <button class="skill orb" id="sk-1" data-skill="0"><span class="sk-glyph">✦</span><span class="sk-cost">180</span></button>
+      <button class="skill orb" id="sk-2" data-skill="1"><span class="sk-glyph">✹</span><span class="sk-cost">600</span></button>
+      <button class="skill orb" id="sk-3" data-skill="2"><span class="sk-glyph">⚡</span><span class="sk-cost">900</span></button>
+    </div>
+    <div class="skill-row bottom">
+      <button class="skill potion" id="btn-potion"><span class="potion-icon">🧪</span><span class="sk-cost" id="potion-count">50</span></button>
+      <button class="skill attack" id="btn-attack"><span class="sword-icon">⚔</span></button>
+    </div>
+  </div>
+
+  <!-- Bottom center quick bar -->
+  <button class="menu-toggle" id="btn-menu">☰ منوی بازی</button>
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- ===================== CHARACTER / INVENTORY MENU ===================== -->
+<div id="menu" class="menu">
+  <div class="menu-frame">
+    <div class="menu-header">
+      <span class="ornament">❖</span>
+      <h2>منوی بازی</h2>
+      <span class="bag-title">🎒 کوله‌پشتی</span>
+      <span class="ornament">❖</span>
+    </div>
+
+    <div class="menu-body">
+      <!-- Side navigation -->
+      <nav class="side-nav">
+        <button class="nav-btn active" data-tab="character"><span>👤</span> شخصیت</button>
+        <button class="nav-btn" data-tab="equipment"><span>⚔</span> تجهیزات</button>
+        <button class="nav-btn" data-tab="skills"><span>✦</span> مهارت‌ها</button>
+        <button class="nav-btn" data-tab="quests"><span>📜</span> ماموریت‌ها</button>
+        <button class="nav-btn" data-tab="map"><span>🗺</span> نقشهٔ جهان</button>
+        <button class="nav-btn" data-tab="settings"><span>⚙</span> تنظیمات</button>
+      </nav>
+
+      <!-- Character 3D preview + slots -->
+      <div class="avatar-stage">
+        <canvas id="avatar-canvas"></canvas>
+        <div class="equip-slots left">
+          <div class="slot" data-slot="helm" title="کلاهخود">🪖</div>
+          <div class="slot" data-slot="chest" title="زره">🛡</div>
+          <div class="slot" data-slot="gloves" title="دستکش">🧤</div>
+          <div class="slot" data-slot="boots" title="کفش">🥾</div>
+        </div>
+        <div class="equip-slots right">
+          <div class="slot" data-slot="weapon" title="سلاح">⚔</div>
+          <div class="slot" data-slot="offhand" title="سپر">🛡</div>
+          <div class="slot" data-slot="ring" title="انگشتر">💍</div>
+          <div class="slot" data-slot="amulet" title="گردنبند">📿</div>
+        </div>
+      </div>
+
+      <!-- Center stats panel -->
+      <div class="stats-panel">
+        <div class="tabs">
+          <button class="tab active" data-sub="equipment">تجهیزات</button>
+          <button class="tab" data-sub="appearance">آرایش ظاهری</button>
+          <button class="tab" data-sub="stats">آمار</button>
+        </div>
+        <div class="subview" id="sub-equipment">
+          <div class="char-level">Lv. <span id="menu-level">85</span></div>
+          <div class="power">قدرت تیراندازی: <span id="menu-power">125,750</span></div>
+          <div class="stat-list">
+            <div><span class="stat-icon red">♥</span> سلامتی <b id="menu-hp">8200</b></div>
+            <div><span class="stat-icon blue">◆</span> مانا <b id="menu-mp">3500</b></div>
+            <div><span class="stat-icon">⚔</span> قدرت حمله <b id="menu-atk">8,250</b></div>
+            <div><span class="stat-icon">🛡</span> دفاع <b id="menu-def">6,720</b></div>
+            <div><span class="stat-icon">✦</span> سرعت حرکت <b id="menu-spd">420</b></div>
+          </div>
+          <button class="gold-btn" id="btn-details">جزئیات بیشتر</button>
+        </div>
+        <div class="subview hidden" id="sub-appearance">
+          <p>پوشهٔ زرهٔ «شوالیهٔ سایه» فعال است.</p>
+          <div class="appearance-list">
+            <button class="app-btn active" data-skin="obsidian">🖤 زرهٔ obsidian</button>
+            <button class="app-btn" data-skin="crimson">❤ زرهٔ سرخ خون</button>
+            <button class="app-btn" data-skin="arcane">✦ زرهٔ ارکانه</button>
+          </div>
+        </div>
+        <div class="subview hidden" id="sub-stats">
+          <div class="stat-list">
+            <div>سایه‌زده‌های شکست‌خورده <b id="menu-kills">0</b></div>
+            <div>ماموریت‌های تکمیل‌شده <b id="menu-quests">0</b></div>
+            <div>طلا <b id="menu-gold">2,750,000</b></div>
+            <div>بلور ارکانه <b id="menu-gem">12,500</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory grid -->
+      <div class="inventory-panel">
+        <div class="inv-head">کوله‌پشتی <span id="inv-cap">18 / 24</span></div>
+        <div class="inv-grid" id="inv-grid"></div>
+        <div class="inv-actions">
+          <button id="inv-equip">تجهیز جزوات</button>
+          <button id="inv-use">استفاده</button>
+          <button id="inv-sell">فروش</button>
+          <button id="inv-drop">🗑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alternate tab content -->
+    <div class="tab-content hidden" id="tab-skills">
+      <h3>مهارت‌های شوالیه</h3>
+      <div class="skill-cards">
+        <div class="scard"><span>✦</span><b>تیر سایه</b><p>پرتابهٔ ارکانه به نزدیک‌ترین دشمن · ۱۸۰ مانا</p></div>
+        <div class="scard"><span>✹</span><b>انفجار ارکانه</b><p>آسیب گسترده پیرامون قهرمان · ۶۰۰ مانا</p></div>
+        <div class="scard"><span>⚡</span><b>طوفان شمشیر</b><p>چرخش مرگبار با شمشیر بزرگ · ۹۰۰ مانا</p></div>
+      </div>
+    </div>
+    <div class="tab-content hidden" id="tab-quests">
+      <h3>ماموریت‌ها</h3>
+      <div class="quest-card"><b>ماموریت اصلی: پاک‌سازی میدان سایه‌دم</b><p id="menu-quest-text">۵ سایه‌زده را شکست دهید (0 / 5)</p><span class="reward">پاداش: ۵۰٬۰۰۰ طلا + ۵۰ بلور</span></div>
+    </div>
+    <div class="tab-content hidden" id="tab-map">
+      <h3>نقشهٔ جهان</h3>
+      <div class="world-map">
+        <div class="wm-spot active">● روستای سایه‌دم (محل فعلی)</div>
+        <div class="wm-spot">▲ قلعهٔ سایه‌ها · Lv. 90</div>
+        <div class="wm-spot">✦ جزایر معلق · Lv. 95</div>
+      </div>
+    </div>
+    <div class="tab-content hidden" id="tab-settings">
+      <h3>تنظیمات</h3>
+      <div class="settings-list">
+        <label>کیفیت گرافیک <select id="set-quality"><option>بالا</option><option>متوسط</option></select></label>
+        <label>صدا <input type="checkbox" id="set-sound" checked /></label>
+        <label>چرخش خودکار دوربین <input type="checkbox" id="set-autocam" /></label>
+        <button class="gold-btn" id="btn-reset-save">بازنشانی پیشرفت</button>
+      </div>
+    </div>
+
+    <button class="play-btn" id="btn-play">⚔ وارد میدان شو</button>
+  </div>
+</div>
+
+<script type="module" src="js/game.js"></script>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

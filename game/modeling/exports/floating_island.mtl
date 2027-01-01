@@ -1,0 +1,19 @@
+# SkyReels RPG material library
+newmtl maple_dark
+Kd 0.3400 0.0500 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 28.0
+d 1.000
+
+newmtl stone
+Kd 0.3000 0.3000 0.3200
+Ke 0.0000 0.0000 0.0000
+Ns 20.0
+d 1.000
+
+newmtl stone_dark
+Kd 0.1800 0.1800 0.2000
+Ke 0.0000 0.0000 0.0000
+Ns 16.0
+d 1.000
+

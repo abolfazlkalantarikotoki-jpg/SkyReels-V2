@@ -1,0 +1,19 @@
+# SkyReels RPG material library
+newmtl bark
+Kd 0.1300 0.0900 0.0700
+Ke 0.0000 0.0000 0.0000
+Ns 10.0
+d 1.000
+
+newmtl maple_dark
+Kd 0.3400 0.0500 0.0500
+Ke 0.0000 0.0000 0.0000
+Ns 28.0
+d 1.000
+
+newmtl maple_red
+Kd 0.5600 0.1000 0.0700
+Ke 0.0000 0.0000 0.0000
+Ns 40.0
+d 1.000
+

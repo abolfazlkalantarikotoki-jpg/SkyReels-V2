@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شوالیهٔ سایه — مدل‌سازی (قسمت اول)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">♜</div>
+        <div>
+          <h1>شوالیهٔ سایه <span class="sep">·</span> مدل‌سازی</h1>
+          <p>قسمت اول از ساخت بازی — دارایی‌های سه‌بعدی آمادهٔ موتور</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="badge"><span id="model-count">—</span> مدل</div>
+        <div class="badge"><span id="total-tris">—</span> مثلث</div>
+        <div class="badge gold">glTF 2.0 · OBJ</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Right rail: asset library -->
+      <aside class="panel library">
+        <div class="panel-head">
+          <h2>کتابخانهٔ مدل‌ها</h2>
+          <span class="hint">برای بارگذاری کلیک کنید</span>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="model-list" id="model-list"></div>
+      </aside>
+
+      <!-- Center: 3D stage -->
+      <section class="stage-wrap">
+        <div class="stage" id="stage">
+          <canvas id="canvas"></canvas>
+          <div class="stage-overlay top-left">
+            <div class="stage-title" id="stage-title">در حال بارگذاری…</div>
+            <div class="stage-sub" id="stage-sub"></div>
+          </div>
+          <div class="stage-overlay bottom-left">
+            <div class="axis-note">محور Y بالا · مقیاس ۱ واحد = ۱ متر</div>
+          </div>
+          <div class="stage-loading" id="loading">ساخت صحنهٔ سه‌بعدی…</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tool-group">
+            <button class="tool active" id="btn-rotate" title="چرخش خودکار">⟳ چرخش</button>
+            <button class="tool" id="btn-wire" title="نمایش سیم‌کشی">▦ سیم‌کشی</button>
+            <button class="tool" id="btn-explode" title="جداسازی قطعات">✥ جداسازی</button>
+            <button class="tool" id="btn-grid" title="نمایش شبکه">⊞ شبکه</button>
+          </div>
+          <div class="tool-group">
+            <button class="tool" id="btn-light" title="تغییر نورپردازی">☀ نور: استودیو</button>
+            <button class="tool" id="btn-reset" title="بازنشانی دوربین">⌖ بازنشانی</button>
+          </div>
+        </div>
+
+        <div class="concept-strip">
+          <div class="concept-label">مرجع هنری · Art Direction</div>
+          <div class="concept-thumbs">
+            <button class="thumb" data-concept="hero">
+              <img src="../concepts/hero_knight_reference.png" alt="مرجع قهرمان" />
+              <span>شوالیهٔ سایه</span>
+            </button>
+            <button class="thumb" data-concept="town">
+              <img src="../concepts/town_reference.png" alt="مرجع میدان شهر" />
+              <span>میدان و قلعه</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Left rail: inspector -->
+      <aside class="panel inspector">
+        <div class="panel-head"><h2>مشخصات مدل</h2></div>
+        <div class="inspector-body" id="inspector">
+          <h3 id="info-name">—</h3>
+          <p class="desc" id="info-desc"></p>
+          <div class="scale-note" id="info-scale"></div>
+          <div class="stats-grid" id="info-stats"></div>
+          <div class="download-row">
+            <a class="dl-btn primary" id="dl-glb" download>⬇ دانلود GLB</a>
+            <a class="dl-btn" id="dl-obj" download>⬇ OBJ</a>
+          </div>
+          <div class="parts-head">
+            <h3>ساختار قطعات</h3>
+            <span id="parts-count">—</span>
+          </div>
+          <div class="parts-list" id="parts-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>مرحلهٔ ۱: مدل‌سازی سه‌بعدی</span>
+      <span>مراحل بعدی: موتور بازی · رابط فارسی · گیم‌پلی و انیمیشن</span>
+    </footer>
+  </div>
+
+  <div class="modal" id="concept-modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-content">
+      <button class="modal-close" data-close="1">✕</button>
+      <img id="modal-img" src="" alt="مرجع هنری" />
+      <div class="modal-caption" id="modal-caption"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

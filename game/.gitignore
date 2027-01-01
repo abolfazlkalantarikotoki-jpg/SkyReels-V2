@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# The repository root ignores *.png and *.json globally; keep the game assets.
+!*.png
+!*.json
